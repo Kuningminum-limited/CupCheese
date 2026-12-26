@@ -97,12 +97,40 @@
     .chat-note{width:fit-content;max-width:88%;margin:0 auto 17px;padding:8px 13px;border-radius:12px;text-align:center;background:rgba(255,255,255,.84);color:#b293a2;font-size:10px;box-shadow:0 3px 12px rgba(190,128,157,.06)}
     .message-row{display:flex;align-items:end;gap:7px;margin:13px 0;opacity:0;transform:translateY(9px);animation:messageIn .45s ease forwards}
     .message-row.right{justify-content:flex-end}@keyframes messageIn{to{opacity:1;transform:translateY(0)}}
+    .message-row.is-deleting{pointer-events:none;overflow:hidden;transform-origin:center right;animation:messageDelete .38s cubic-bezier(.2,.75,.25,1) forwards}
+    @keyframes messageDelete{0%{opacity:1;transform:translateX(0) scale(1);max-height:var(--delete-height,600px);margin-top:13px;margin-bottom:13px}48%{opacity:.18;transform:translateX(17px) scale(.95)}100%{opacity:0;transform:translateX(46px) scale(.86);max-height:0;margin-top:0;margin-bottom:0}}
+    .reset-progress-panel{position:fixed;z-index:95;left:50%;bottom:max(18px,env(safe-area-inset-bottom));width:min(340px,calc(100vw - 28px));padding:13px 15px;border:1px solid #f0d4e1;border-radius:17px;background:rgba(255,250,253,.97);box-shadow:0 14px 38px rgba(111,58,83,.2);backdrop-filter:blur(12px);transform:translateX(-50%);animation:menuIn .2s ease both;pointer-events:none}
+    .reset-progress-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;color:#80566b;font-size:11px;font-weight:800}
+    .reset-progress-count{flex:0 0 auto;color:#b45f86;font-variant-numeric:tabular-nums}
+    .reset-progress-track{height:6px;overflow:hidden;border-radius:99px;background:#f5e3ec}
+    .reset-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#edb0ca,#cc6f99);transition:width .16s ease}
     .mini-avatar{width:26px;height:26px;object-fit:cover;border-radius:50%;background:#fff;border:1px solid #f5dce7;padding:1px;flex:0 0 26px}
     .message-content{white-space:pre-wrap}
     .bubble{max-width:min(78%,390px);padding:10px 12px 7px;border-radius:16px 16px 16px 5px;background:white;color:#69525d;font-size:12px;line-height:1.55;box-shadow:0 4px 13px rgba(179,116,146,.09);border:1px solid #faeaf1;overflow-wrap:anywhere}
     .right .bubble{border-radius:16px 16px 5px 16px;background:#f9dce9;border-color:#f4cddd}
     .bubble .time{display:block;margin-top:3px;color:#b99aaa;text-align:right;font-size:9px}.bubble strong{color:#c66c95}
     .image-bubble{padding:8px}.image-bubble img{display:block;width:116px;height:104px;object-fit:contain;border-radius:10px;background:#fff7fa}
+    .voice-note{display:flex;align-items:center;gap:9px;width:min(360px,100%);min-width:0;max-width:360px;margin:6px 0 3px;padding:5px 8px 6px 5px;border:1px solid #f1dce5;border-radius:16px;background:linear-gradient(135deg,#fff,#fff8fb);box-shadow:0 3px 10px rgba(195,115,151,.06)}
+    .voice-mic-button{position:relative;width:55px;height:55px;flex:0 0 55px;display:grid;place-items:center;border:2px solid #282329;border-radius:50%;padding:0;background:#fff; color:#282329;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .voice-mic-button i{font-size:24px;line-height:1}
+    .voice-mic-button:hover{transform:scale(1.045);box-shadow:0 2px 9px rgba(35,25,31,.12)}.voice-mic-button:active{transform:scale(.96)}
+    .voice-mic-button.is-playing{border-color:#c76a91;box-shadow:0 0 0 4px rgba(215,128,164,.13)}
+    .voice-mic-button.is-playing i{color:#b85b83;animation:micPulse .75s ease-in-out infinite alternate}
+    @keyframes micPulse{from{transform:scale(.94)}to{transform:scale(1.08)}}
+    .voice-wave-column{flex:1;min-width:0;overflow:hidden}
+    .voice-wave-svg{display:block;width:100%;height:58px;overflow:visible}
+    .voice-wave-baseline{stroke:#40383d;stroke-width:1.05;stroke-linecap:round;opacity:.64}
+    .voice-wave-bar{stroke:#443b40;stroke-width:1.55;stroke-linecap:round;opacity:.94;transform-box:fill-box;transform-origin:center;transition:stroke .15s ease,opacity .15s ease}
+    .voice-wave-bar.played{stroke:#c65f8c;opacity:1}.voice-wave-bar.voice-wave-heart{stroke-width:1.9}
+    .voice-note.is-playing .voice-wave-bar{animation:voiceWaveBeat .62s ease-in-out infinite alternate;animation-delay:var(--bar-delay,0s)}
+    @keyframes voiceWaveBeat{from{transform:scaleY(.68)}to{transform:scaleY(1.12)}}
+    .voice-wave-meta{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:0}
+    .voice-note-title{display:block;color:#80616f;font-size:8px;font-weight:900;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap}
+    .voice-note-subtitle{display:block;min-width:0;color:#b18b9d;font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .voice-note-time{display:block;color:#9b7d8b;font-size:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .voice-note-progress{height:2px;margin-top:3px;border-radius:5px;background:#f0dce5;overflow:hidden}.voice-note-progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#e9a5c1,#c96391);transition:width .12s linear}
+    .voice-note-audio{display:none!important}
+    .wallpaper-night .voice-note{background:#5b4658;border-color:#80647a}.wallpaper-night .voice-mic-button{background:#f9edf3;border-color:#f3dce7}.wallpaper-night .voice-wave-baseline,.wallpaper-night .voice-wave-bar{stroke:#f6e7ee}.wallpaper-night .voice-wave-bar.played{stroke:#f2a9c7}.wallpaper-night .voice-note-title,.wallpaper-night .voice-note-time{color:#f5dbe8}.wallpaper-night .voice-note-subtitle{color:#e0bfd0}.wallpaper-night .voice-note-progress{background:#81667a}.wallpaper-night .voice-note-progress-fill{background:linear-gradient(90deg,#f2aac9,#dd7baa)}
     .typing{display:none;align-items:center;gap:4px;width:fit-content;margin:6px 0 12px 33px;padding:10px 13px;border:1px solid #faeaf1;border-radius:15px;background:#fff}.typing.show{display:flex}
     .typing.right{margin-left:auto;margin-right:33px;background:#f9dce9;border-color:#f4cddd}
     .typing i{width:5px;height:5px;border-radius:50%;background:#d997b4;animation:typing 1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -204,6 +232,8 @@
     .switch{position:relative;width:42px;height:24px;flex:0 0 42px}.switch input{position:absolute;opacity:0;width:1px;height:1px}.switch span{position:absolute;inset:0;border-radius:30px;background:#eadce3;transition:.2s}.switch span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0002;transition:.2s}.switch input:checked+span{background:#df91b2}.switch input:checked+span:before{transform:translateX(18px)}
     .section-title{display:flex;align-items:center;justify-content:space-between;margin:17px 0 8px;color:#8d6077;font-size:12px;font-weight:800}.rules-list{display:grid;gap:8px}.rule-item{padding:10px;border:1px solid #f4e2eb;border-radius:13px;background:#fff7fa}.rule-top{display:flex;align-items:flex-start;gap:8px}.rule-copy{min-width:0;flex:1}.rule-copy strong{display:block;font-size:11px;color:#83566e;overflow-wrap:anywhere}.rule-copy p{margin:4px 0 0;color:#9b8090;font-size:10px;line-height:1.45;overflow-wrap:anywhere}.rule-controls{display:flex;align-items:center;gap:5px}.rule-controls button{border:1px solid #efd8e3;border-radius:8px;padding:5px 8px;background:white;color:#9f6681;font-size:9px;font-weight:800}.rule-controls input{accent-color:#d979a5}.rule-item.disabled{opacity:.55}
     .data-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.data-actions button,.file-label{border:1px solid #efd8e3;border-radius:11px;padding:9px 12px;background:#fff4f8;color:#9e6480;font-size:10px;font-weight:800}.file-label input{display:none}.local-note{margin:13px 0 0;padding:10px;border-radius:12px;background:#fff4f8;color:#a18493;font-size:10px;line-height:1.5}
+    #exportChatImage{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}#exportChatImage.is-exporting{background:#f6deea;box-shadow:0 0 0 3px rgba(210,119,159,.12);animation:jpgPulse .9s ease-in-out infinite alternate}#exportChatImage.export-complete{background:#e8f6ee;border-color:#c6e8d3;color:#43845d;transform:scale(1.025)}
+    @keyframes jpgPulse{from{transform:scale(1)}to{transform:scale(1.035)}}
     .form-field{display:grid;gap:6px;margin:12px 0}.form-field label{color:#98647d;font-size:11px;font-weight:800}.form-field input,.form-field textarea{width:100%;border:1px solid #efdce6;border-radius:12px;background:#fff7fa;padding:11px 12px;color:#684b5a;font-size:12px;outline:none}.form-field textarea{min-height:106px;resize:vertical;line-height:1.5}.form-field input:focus,.form-field textarea:focus{border-color:#df9fba;box-shadow:0 0 0 3px rgba(223,159,186,.14)}
     .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.modal-actions button{border:1px solid #efd8e3;border-radius:11px;padding:10px 14px;background:#fff5f9;color:#9f6681;font-size:11px;font-weight:800}.modal-actions .save-btn{border-color:transparent;background:linear-gradient(135deg,#e99bbd,#ce719d);color:#fff}
     .toast{position:fixed;z-index:50;bottom:20px;left:50%;transform:translate(-50%,20px);padding:10px 15px;border-radius:100px;background:#80546a;color:#fff;font-size:11px;box-shadow:0 8px 25px rgba(85,49,67,.2);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 28px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -877,6 +907,16 @@
       </nav>
 
       <section class="settings-panel" data-settings-panel="chat">
+        <div class="settings-block" style="margin-top:0;padding-top:0;border-top:0">
+          <h3><i class="fa-solid fa-gauge-high"></i> Kecepatan pesan</h3>
+          <div class="event-interval-control">
+            <label for="messageSpeed">Mengetik</label>
+            <input id="messageSpeed" type="range" min="1" max="10" step="1" value="8" />
+            <strong id="messageSpeedLabel">Cepat</strong>
+          </div>
+          <p class="settings-help">Atur seberapa cepat teks muncul saat cayangg mengirim pesan. Nilai lebih tinggi berarti lebih cepat.</p>
+          <div class="data-actions"><button type="button" class="setting-reset" id="resetMessageSpeed"><i class="fa-solid fa-rotate-left"></i> Reset kecepatan</button></div>
+        </div>
         <div class="setting-row"><div><strong>Aktifkan AI balasan kontak</strong><small>Setelah kamu mengirim pesan, kontak akan membalas otomatis.</small></div><label class="switch"><input type="checkbox" id="toggleAI" checked /><span></span></label></div>
         <div class="setting-row"><div><strong>Aktifkan respons bawaan</strong><small>Gunakan respons awal jika belum ada aturan khusus yang cocok.</small></div><label class="switch"><input type="checkbox" id="toggleDefaults" checked /><span></span></label></div>
         <div class="data-actions"><button type="button" class="setting-reset" id="resetAISettings"><i class="fa-solid fa-rotate-left"></i> Reset pengaturan AI</button></div>
@@ -914,7 +954,14 @@
             <div class="form-field"><label for="wallpaperPreset">Tema wallpaper</label><select id="wallpaperPreset"><option value="pink">Pink soft</option><option value="rose">Rose pink</option><option value="lavender">Lavender</option><option value="cream">Cream</option><option value="night">Night mode</option><option value="custom">Warna pilihan</option></select></div>
             <div class="form-field"><label for="wallpaperColor">Warna pilihan</label><div class="settings-inline"><input id="wallpaperColor" type="color" value="#fff4f8" /></div></div>
             <div class="form-field full"><label for="wallpaperUrl">URL gambar wallpaper (opsional)</label><input id="wallpaperUrl" type="url" placeholder="https://contoh.com/wallpaper.jpg" /></div>
-            <div class="full"><button type="button" class="small-btn primary" id="applyWallpaper"><i class="fa-solid fa-check"></i> Terapkan wallpaper</button><p class="settings-help">Kosongkan URL gambar untuk memakai tema warna.</p></div>
+            <div class="full">
+              <div class="settings-inline">
+                <button type="button" class="small-btn" id="uploadWallpaperButton"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Upload Wallpaper</button>
+                <input type="file" id="wallpaperFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+                <button type="button" class="small-btn primary" id="applyWallpaper"><i class="fa-solid fa-check" aria-hidden="true"></i> Terapkan wallpaper</button>
+              </div>
+              <p class="settings-help" id="wallpaperUploadStatus">Pilih gambar dari perangkat atau masukkan URL wallpaper. Gambar yang diunggah akan disimpan di browser ini.</p>
+            </div>
           </div>
           <div class="data-actions"><button type="button" class="setting-reset" id="resetWallpaper"><i class="fa-solid fa-rotate-left"></i> Reset wallpaper</button></div>
         </div>
@@ -926,9 +973,9 @@
           <div class="data-actions">
             <button type="button" id="exportButton"><i class="fa-solid fa-download"></i> Download semua data</button>
             <label class="file-label"><i class="fa-solid fa-upload"></i> Import semua data<input type="file" id="importFile" accept=".json,application/json" /></label>
-            <button type="button" id="exportChatImage"><i class="fa-solid fa-image"></i> Export chat ke gambar</button>
+            <button type="button" id="exportChatImage" aria-label="Download percakapan sebagai JPG lalu hapus pesan"><i class="fa-solid fa-download"></i> Download JPG & hapus pesan</button>
           </div>
-          <p class="settings-help">Cadangan berisi aturan AI, nama, riwayat chat, event, streak, dan wallpaper. Export chat membuat satu gambar JPG panjang berisi seluruh percakapan yang sedang dibuka. GIF akan dimasukkan sebagai cuplikan gambar diam.</p>
+          <p class="settings-help">Cadangan berisi aturan AI, nama, riwayat chat, event, streak, dan wallpaper. Download JPG akan menyimpan seluruh percakapan terlebih dahulu, lalu menghapus pesan satu per satu setelah unduhan dimulai. GIF dimasukkan sebagai cuplikan gambar diam.</p>
           <div class="data-actions"><button type="button" class="setting-reset settings-danger" id="resetAllData"><i class="fa-solid fa-trash"></i> Reset semua data lokal</button></div>
         </div>
       </section>
@@ -1124,20 +1171,24 @@
       const openingConversation=()=>[
         {side:'left',text:`hallo ${displayName()}!! ♡♡`},
         {side:'right',text:'haloooo!!'},
-        {side:'left',text:'SELAMAT ULANG TAHUN YAAA!! semoga di umur yang baru ini banyak hal baik datang ke kamu.'},
-        {side:'right',text:'makasih banyakkk!!'},
-        {side:'left',text:'semoga kamu selalu sehat, bahagia, dimudahkan semua urusannya, dan semua yang kamu inginkan tercapai yaa!'},
-        {side:'right',text:'aamiiin, makasih yaaa. doanya bagus banget ♡'},
-        {side:'left',text:'pokoknya hari ini harus jadi hari yang menyenangkan buat kamu. hbd sekali lagiii!!'},
+        {side:'left',text:'SELAMAT ULANG TAHUN YAAAA!! 🎂💗 Hari ini hari yang spesial banget karena kamu bertambah usia. Semoga kamu menikmati hari ini dengan penuh senyum, cerita menyenangkan, dan hal-hal kecil yang bikin hati kamu hangat.'},
+        {side:'right',text:'makasih banyakkk!! aku jadi ikut seneng bacanyaa 🥺'},
+        {side:'left',text:'Aku mau doain yang banyaaak buat kamu. Semoga selalu diberi kesehatan, umur yang berkah, hati yang tenang, pikiran yang kuat, dan orang-orang baik yang selalu ada di sekitar kamu. Kalau ada hari yang terasa berat, semoga kamu selalu punya alasan untuk semangat lagi.'},
+        {side:'left',text:'Semoga semua cita-cita dan rencana kamu satu per satu bisa tercapai. Semoga urusan sekolah, keluarga, pertemanan, dan apa pun yang sedang kamu perjuangkan dipermudah. Jangan terlalu keras sama diri sendiri yaa, tetap istirahat, tetap makan, dan jangan lupa menghargai setiap kemajuan kecil yang sudah kamu buat.'},
+        {side:'right',text:'aamiiin ya Allahh, makasih banyak yaaa. doanya bagus banget ♡'},
+        {side:'left',text:'Pokoknya tetap jadi diri kamu yang baik, ceria, dan punya banyak hal menarik untuk diceritakan. Semoga tahun ini membawa pengalaman baru, kesempatan baik, tawa yang lebih banyak, dan kenangan yang bakal kamu ingat dengan senang. Kamu pantas mendapatkan banyak hal baik. Sekali lagiii, HAPPY BIRTHDAY!! 🥳'},
         {side:'right',text:'hehehe makasih udah ngucapin dan bikin hari ini spesial!!'},
+        {side:'left',text:'nihh aku kirim stiker pertama buat kamu!! ♡',imageUrl:'https://gifdb.com/images/thumbnail/bubu-dudu-running-osqv1g4ez66kw89i.gif'},
+        {side:'left',text:'satu lagiii, biar ucapan ulang tahunnya makin rameee!!',imageUrl:'https://media.tenor.com/xyW7pr2ERiQAAAAj/bubu-dudu.gif'},
         {side:'left',text:'ini chat pertama kita',imageUrl:'https://i.imgur.com/SvdkbtK.jpeg'},
-        {side:'left',text:'sering sering main game ya',imageUrl:'https://i.imgur.com/Jcin9ED.jpeg'}
+        {side:'left',text:'sering sering main game ya',imageUrl:'https://i.imgur.com/Jcin9ED.jpeg'},
+        {side:'left',text:'terakhir, ada pesan suara spesial buat kamu. dengerin yaaa ♡',voiceNote:'https://kuningminum-limited.github.io/CupCheese/file/hbd.MP3'}
       ];
       const anonymousConversation=[
         {side:'left',text:'Hai! Selamat datang di Anonymous Chat.'},
         {side:'left',text:'Kamu bisa coba /search untuk menerima sebuah link, atau /end untuk mengakhiri chat.'}
       ];
-      function defaultState(){return {rules:starterRules.map(r=>({...r})),aiEnabled:true,defaultsEnabled:true,eventsEnabled:true,eventIntervalMinutes:10,lastEventAt:Date.now(),eventCursor:0,musicVolume:.7,nameMode:'nickname',nameChoiceVersion:2,streak:{count:51,lastQualifiedDate:'2026-12-16',userDate:'2026-12-16',contactDate:'2026-12-16',active:true},names:{sample:'cayangg',anonymous:'ANONYMOUS CHAT'},avatars:{sample:'',anonymous:''},wallpaper:{preset:'pink',color:'#fff4f8',imageUrl:''},threads:{}};}
+      function defaultState(){return {rules:starterRules.map(r=>({...r})),aiEnabled:true,defaultsEnabled:true,eventsEnabled:true,eventIntervalMinutes:10,messageSpeed:8,lastEventAt:Date.now(),eventCursor:0,musicVolume:.7,nameMode:'nickname',nameChoiceVersion:2,streak:{count:51,lastQualifiedDate:'2026-12-16',userDate:'2026-12-16',contactDate:'2026-12-16',active:true},names:{sample:'cayangg',anonymous:'ANONYMOUS CHAT'},avatars:{sample:'',anonymous:''},wallpaper:{preset:'pink',color:'#fff4f8',imageUrl:''},threads:{}};}
       function normalizeState(raw){
         const base=defaultState();if(!raw||typeof raw!=='object')return base;
         const legacyRules=Array.isArray(raw.rules)?raw.rules:base.rules;
@@ -1147,7 +1198,7 @@
         const rawAvatars=raw.avatars&&typeof raw.avatars==='object'?raw.avatars:{};
         const legacyCayangAvatar=rawAvatars.sample==='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjj3US3qqcz3geWSH_vDOHsEvl9802butfxC36zOLzF7fErCWEF6lTZdFWXKYnx6SlbxW4bZ7Jbd-tEznKmPtHuzpuOAtiEt1vDA6OaBRrPTaKL-VF_vqxC8oqysw3g1Lf_NuuCT6Vd7vSE0GvlPc9b8cYIXoWxd8x_nzpfb6jgAD0Rve0HPKwfAuN7c8M/s1600/b3a8707d-3caf-418e-89f8-7118438ee5ee.png';
         const avatars={sample:!legacyCayangAvatar&&validAvatarSource(rawAvatars.sample)?rawAvatars.sample:'',anonymous:validAvatarSource(rawAvatars.anonymous)?rawAvatars.anonymous:''};
-        return {rules:cleanedRules,aiEnabled:raw.aiEnabled!==false,defaultsEnabled:raw.defaultsEnabled!==false,eventsEnabled:raw.eventsEnabled!==false,eventIntervalMinutes:Math.max(1,Math.min(60,Number(raw.eventIntervalMinutes)||10)),lastEventAt:Number(raw.eventIntervalMinutes)>0?(Number(raw.lastEventAt)||Date.now()):Date.now(),eventCursor:Math.max(0,Number(raw.eventCursor)||0),musicVolume:Math.max(0,Math.min(1,Number.isFinite(Number(raw.musicVolume))?Number(raw.musicVolume):.7)),nameMode:raw.nameChoiceVersion>=2&&raw.nameMode==='fullName'?'fullName':'nickname',nameChoiceVersion:2,streak,names:{sample:String(names.sample||'cayangg').slice(0,35),anonymous:String(names.anonymous||'ANONYMOUS CHAT').slice(0,35)},avatars,wallpaper:{preset:['pink','rose','lavender','cream','night','custom'].includes(wallpaper.preset)?wallpaper.preset:'pink',color:/^#[0-9a-f]{6}$/i.test(wallpaper.color||'')?wallpaper.color:'#fff4f8',imageUrl:validImageUrl(wallpaper.imageUrl)?wallpaper.imageUrl:''},threads:raw.threads&&typeof raw.threads==='object'?raw.threads:{}};
+        return {rules:cleanedRules,aiEnabled:raw.aiEnabled!==false,defaultsEnabled:raw.defaultsEnabled!==false,eventsEnabled:raw.eventsEnabled!==false,eventIntervalMinutes:Math.max(1,Math.min(60,Number(raw.eventIntervalMinutes)||10)),messageSpeed:Math.max(1,Math.min(10,Math.round(Number(raw.messageSpeed)||base.messageSpeed))),lastEventAt:Number(raw.eventIntervalMinutes)>0?(Number(raw.lastEventAt)||Date.now()):Date.now(),eventCursor:Math.max(0,Number(raw.eventCursor)||0),musicVolume:Math.max(0,Math.min(1,Number.isFinite(Number(raw.musicVolume))?Number(raw.musicVolume):.7)),nameMode:raw.nameChoiceVersion>=2&&raw.nameMode==='fullName'?'fullName':'nickname',nameChoiceVersion:2,streak,names:{sample:String(names.sample||'cayangg').slice(0,35),anonymous:String(names.anonymous||'ANONYMOUS CHAT').slice(0,35)},avatars,wallpaper:{preset:['pink','rose','lavender','cream','night','custom'].includes(wallpaper.preset)?wallpaper.preset:'pink',color:/^#[0-9a-f]{6}$/i.test(wallpaper.color||'')?wallpaper.color:'#fff4f8',imageUrl:validWallpaperSource(wallpaper.imageUrl)?wallpaper.imageUrl:''},threads:raw.threads&&typeof raw.threads==='object'?raw.threads:{}};
       }
       function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'));}catch(e){console.warn('Tidak dapat membaca data lokal',e);return defaultState();}}
       let state=loadState();
@@ -1199,15 +1250,16 @@
       function registerStreakMessage(){syncDailyStreak();updateStreakUI();}
       const threads={};let activeChatId='sample',conversationBusy=false,chatSequenceToken=0,editingRuleId=null,editingTrigger='',editingMessageId=null,selectedMessageId=null,toastTimer=null,longPressTimer=null,longPressOpened=false,suppressMessageClickUntil=0,lastRenderedDateKey=null;
       function validImageUrl(value){if(typeof value!=='string'||!value.trim())return false;try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:';}catch{return false;}}
+      function validWallpaperSource(value){return validImageUrl(value)||(typeof value==='string'&&value.length<900000&&/^data:image\/(?:jpeg|png|webp|gif);base64,[a-z0-9+/]+=*$/i.test(value));}
       function validAvatarSource(value){return validImageUrl(value)||(typeof value==='string'&&/^data:image\/(?:png|jpe?g|webp|gif|svg\+xml);base64,/i.test(value)&&value.length<1400000);}
       function cleanMedia(media){if(!media||typeof media!=='object'||typeof media.data!=='string'||!/^data:(image|video|audio)\/[a-z0-9.+-]+;base64,/i.test(media.data))return null;return {type:String(media.type||media.data.slice(5,media.data.indexOf(';'))).slice(0,60),data:media.data,name:String(media.name||'Media').slice(0,120)};}
       function makeThread(id,config,saved={}){
-        const rawMessages=Array.isArray(saved.messages)?saved.messages.filter(m=>m&&!m.customMessage&&(typeof m.text==='string'||cleanMedia(m.media))).slice(-500):[];
+        const rawMessages=Array.isArray(saved.messages)?saved.messages.filter(m=>m&&!m.customMessage&&(typeof m.text==='string'||cleanMedia(m.media)||validImageUrl(m.voiceNote))).slice(-500):[];
         const now=Date.now();
         const messages=rawMessages.map((m,i)=>{
           const suppliedTime=Number(m.sentAt);
           const sentAt=Number.isFinite(suppliedTime)&&suppliedTime>0?suppliedTime:now;
-          return {id:String(m.id||`${id}-msg-${now}-${i}`),text:String(m.text||'').slice(0,1000),side:m.side==='right'?'right':'left',url:validImageUrl(m.url)?m.url:null,imageUrl:validImageUrl(m.imageUrl)?m.imageUrl:null,aiGenerated:!!m.aiGenerated,replyTo:String(m.replyTo||''),ruleId:String(m.ruleId||''),media:cleanMedia(m.media),sentAt,reaction:typeof m.reaction==='string'?m.reaction.slice(0,24):''};
+          return {id:String(m.id||`${id}-msg-${now}-${i}`),text:String(m.text||'').slice(0,1000),side:m.side==='right'?'right':'left',url:validImageUrl(m.url)?m.url:null,imageUrl:validImageUrl(m.imageUrl)?m.imageUrl:null,voiceNote:validImageUrl(m.voiceNote)?m.voiceNote:null,aiGenerated:!!m.aiGenerated,replyTo:String(m.replyTo||''),ruleId:String(m.ruleId||''),media:cleanMedia(m.media),sentAt,reaction:typeof m.reaction==='string'?m.reaction.slice(0,24):''};
         });
         return {id,name:config.name,avatar:config.avatar||'',status:config.status||'aktif sekarang',kind:config.kind||'sample',welcome:config.welcome||'',response:config.response||'',messages,started:!!saved.started,ended:!!saved.ended,unread:Math.max(0,Number(saved.unread)||0),lastUserMessage:String(saved.lastUserMessage||'')};
       }
@@ -1241,6 +1293,78 @@
         if(changed)saveState();
       }
       migrateMemoryPhotos();
+      function migrateBirthdayVoiceNote(){
+        const thread=threads.sample;
+        if(!thread||!thread.messages.length||thread.messages.some(message=>message.voiceNote==='https://kuningminum-limited.github.io/CupCheese/file/hbd.MP3'))return;
+        thread.messages.push({id:'birthday-voice-note',text:'VN spesial buat kamu ♡',side:'left',url:null,imageUrl:null,voiceNote:'https://kuningminum-limited.github.io/CupCheese/file/hbd.MP3',aiGenerated:false,replyTo:'',ruleId:'',media:null,sentAt:Date.now(),reaction:''});
+        saveState();
+      }
+      migrateBirthdayVoiceNote();
+      function migrateBirthdayStickers(){
+        const thread=threads.sample;
+        if(!thread||!thread.messages.length)return;
+        const stickers=[
+          {id:'birthday-sticker-1',text:'nihh aku kirim stiker pertama buat kamu!! ♡',imageUrl:'https://gifdb.com/images/thumbnail/bubu-dudu-running-osqv1g4ez66kw89i.gif'},
+          {id:'birthday-sticker-2',text:'satu lagiii, biar ucapan ulang tahunnya makin rameee!!',imageUrl:'https://media.tenor.com/xyW7pr2ERiQAAAAj/bubu-dudu.gif'}
+        ];
+        const missing=stickers.filter(sticker=>!thread.messages.some(message=>message.imageUrl===sticker.imageUrl));
+        if(!missing.length)return;
+        const insertAt=thread.messages.findIndex(message=>
+          message.imageUrl==='https://i.imgur.com/SvdkbtK.jpeg'||
+          message.imageUrl==='https://i.imgur.com/Jcin9ED.jpeg'||
+          message.voiceNote==='https://kuningminum-limited.github.io/CupCheese/file/hbd.MP3'
+        );
+        const index=insertAt<0?thread.messages.length:insertAt;
+        const previous=thread.messages[index-1];
+        const baseTime=Number(previous?.sentAt)||Date.now();
+        const additions=missing.map((sticker,offset)=>({
+          id:sticker.id,text:sticker.text,side:'left',url:null,imageUrl:sticker.imageUrl,
+          voiceNote:null,aiGenerated:false,replyTo:'',ruleId:'',media:null,
+          sentAt:baseTime+(offset+1)*1500,reaction:''
+        }));
+        thread.messages.splice(index,0,...additions);
+        saveState();
+      }
+      migrateBirthdayStickers();
+      // Pulihkan urutan ucapan pembuka untuk data lama yang hanya menyimpan foto/VN
+      // atau chat tanpa ucapan ulang tahun. Pesan pribadi lama tetap dipertahankan.
+      function restoreOpeningGreeting(){
+        const thread=threads.sample;
+        if(!thread)return;
+        if(!thread.messages.length){
+          if(thread.started){thread.started=false;saveState();}
+          return;
+        }
+        const hasGreeting=thread.messages.some(message=>/SELAMAT ULANG TAHUN/i.test(message.text||''));
+        if(hasGreeting)return;
+        const starterAssets=new Set([
+          'https://i.imgur.com/SvdkbtK.jpeg',
+          'https://i.imgur.com/Jcin9ED.jpeg'
+        ]);
+        const birthdayVoice='https://kuningminum-limited.github.io/CupCheese/file/hbd.MP3';
+        const preserved=thread.messages.filter(message=>!starterAssets.has(message.imageUrl||'')&&message.voiceNote!==birthdayVoice);
+        const now=Date.now();
+        const dayStart=new Date();dayStart.setHours(0,0,0,0);
+        const span=Math.min(450000,Math.max(0,now-dayStart.getTime()));
+        const intro=openingConversation().map((item,index)=>({
+          id:`opening-${index+1}`,
+          text:String(item.text||''),
+          side:item.side==='right'?'right':'left',
+          url:null,
+          imageUrl:validImageUrl(item.imageUrl)?item.imageUrl:null,
+          voiceNote:validImageUrl(item.voiceNote)?item.voiceNote:null,
+          aiGenerated:false,
+          replyTo:'',
+          ruleId:'',
+          media:null,
+          sentAt:now-span+(openingConversation().length>1?index*span/(openingConversation().length-1):0),
+          reaction:''
+        }));
+        thread.messages=[...intro,...preserved].slice(-500);
+        thread.started=true;
+        saveState();
+      }
+      restoreOpeningGreeting();
       function persistSnapshot(){state.threads={};Object.values(threads).forEach(t=>{state.threads[t.id]={messages:t.messages.slice(-500),started:t.started,ended:t.ended,unread:t.unread,lastUserMessage:t.lastUserMessage};});}
       function saveState(){try{persistSnapshot();localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){showToast('Penyimpanan browser penuh atau tidak tersedia.');}}
       function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
@@ -1286,6 +1410,81 @@
         if(media.name){const name=document.createElement('span');name.className='media-caption';name.textContent=media.name;wrap.appendChild(name);}content.appendChild(wrap);
       }
       function renderReaction(row,reaction){const old=row.querySelector('.reaction-chip');if(old)old.remove();if(!reaction)return;const chip=document.createElement('span');chip.className='reaction-chip';chip.textContent=reaction;chip.setAttribute('aria-label',`Reaksi ${reaction}`);row.querySelector('.bubble').appendChild(chip);}
+      function formatAudioTime(seconds){if(!Number.isFinite(seconds)||seconds<0)return '0:00';const mins=Math.floor(seconds/60),secs=Math.floor(seconds%60);return `${mins}:${String(secs).padStart(2,'0')}`;}
+      let voiceNoteRenderCount=0;
+      function drawVoiceNote(content,url){
+        if(!validImageUrl(url))return;
+        const wrap=document.createElement('div');wrap.className='voice-note';
+        const button=document.createElement('button');button.type='button';button.className='voice-mic-button';button.setAttribute('aria-label','Putar pesan suara');
+        const micIcon=document.createElement('i');micIcon.className='fa-solid fa-microphone';micIcon.setAttribute('aria-hidden','true');button.appendChild(micIcon);
+        const column=document.createElement('div');column.className='voice-wave-column';
+        const svgNS='http://www.w3.org/2000/svg';
+        const svg=document.createElementNS(svgNS,'svg');svg.setAttribute('class','voice-wave-svg');svg.setAttribute('viewBox','0 0 440 82');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('role','img');svg.setAttribute('aria-label','Gelombang audio pesan suara');
+        const baseline=document.createElementNS(svgNS,'line');baseline.setAttribute('class','voice-wave-baseline');baseline.setAttribute('x1','0');baseline.setAttribute('x2','440');baseline.setAttribute('y1','41');baseline.setAttribute('y2','41');svg.appendChild(baseline);
+        const barsGroup=document.createElementNS(svgNS,'g');barsGroup.setAttribute('class','voice-wave-bars');
+        const barCount=88;
+        for(let index=0;index<barCount;index++){
+          const x=3+index*5;
+          const texture=.34+.66*Math.abs(Math.sin(index*1.713+.55)*Math.cos(index*.387));
+          let upperHeight=0,lowerHeight=0;
+          // Bagian tengah sengaja dibentuk sebagai hati: dua lengkungan di atas,
+          // lekukan kecil di tengah atas, dan satu ujung meruncing ke bawah.
+          const heartStart=165,heartWidth=110;
+          const heartT=(x-heartStart)/heartWidth;
+          if(heartT>=0&&heartT<=1){
+            const heartEnvelope=Math.pow(Math.max(0,Math.sin(Math.PI*heartT)),.72);
+            const topLobes=.06+.94*Math.pow(Math.abs(Math.cos(Math.PI*heartT)),.58);
+            const bottomPoint=.06+.94*Math.pow(Math.sin(Math.PI*heartT),1.55);
+            upperHeight=heartEnvelope*(2+30*topLobes)*(.90+.10*texture);
+            lowerHeight=heartEnvelope*(2+30*bottomPoint)*(.90+.10*texture);
+          }else{
+            const sideT=x<heartStart?x/heartStart:(440-x)/(440-(heartStart+heartWidth));
+            const sideEnvelope=.16+.84*Math.max(0,Math.min(1,sideT));
+            const noise=.22+.78*texture;
+            const sideHeight=(2+10*sideEnvelope*noise)*(.72+.28*Math.abs(Math.sin(index*.91)));
+            upperHeight=sideHeight*(.72+.28*Math.abs(Math.sin(index*1.17)));
+            lowerHeight=sideHeight*(.72+.28*Math.abs(Math.cos(index*1.09)));
+          }
+          const line=document.createElementNS(svgNS,'line');line.setAttribute('class','voice-wave-bar');line.dataset.waveIndex=String(index);
+          line.setAttribute('x1',x.toFixed(2));line.setAttribute('x2',x.toFixed(2));
+          line.setAttribute('y1',(41-upperHeight).toFixed(2));line.setAttribute('y2',(41+lowerHeight).toFixed(2));
+          if(x>=heartStart&&x<=heartStart+heartWidth)line.classList.add('voice-wave-heart');
+          line.style.setProperty('--bar-delay',`${(index%13)*.035}s`);barsGroup.appendChild(line);
+        }
+        svg.appendChild(barsGroup);
+        const meta=document.createElement('div');meta.className='voice-wave-meta';
+        const title=document.createElement('strong');title.className='voice-note-title';title.textContent='VOICE MESSAGE';
+        const subtitle=document.createElement('span');subtitle.className='voice-note-subtitle';subtitle.textContent='Ketuk mikrofon untuk mendengarkan';
+        const time=document.createElement('span');time.className='voice-note-time';time.textContent='0:00 / 0:00';
+        meta.append(title,subtitle,time);
+        const progress=document.createElement('div');progress.className='voice-note-progress';progress.setAttribute('aria-hidden','true');
+        const progressFill=document.createElement('div');progressFill.className='voice-note-progress-fill';progress.appendChild(progressFill);
+        column.append(svg,meta,progress);
+        const audio=document.createElement('audio');audio.className='voice-note-audio';audio.src=url;audio.preload='metadata';audio.setAttribute('aria-label','Pesan suara ulang tahun');
+        const waveBars=[...barsGroup.querySelectorAll('.voice-wave-bar')];
+        const updateProgress=()=>{
+          const duration=Number.isFinite(audio.duration)?audio.duration:0;
+          const current=Number.isFinite(audio.currentTime)?audio.currentTime:0;
+          const ratio=duration>0?Math.max(0,Math.min(1,current/duration)):0;
+          time.textContent=`${formatAudioTime(current)} / ${formatAudioTime(duration)}`;
+          progressFill.style.width=`${ratio*100}%`;
+          const playedCount=Math.round(waveBars.length*ratio);
+          waveBars.forEach((bar,index)=>bar.classList.toggle('played',index<playedCount));
+        };
+        button.addEventListener('click',async event=>{
+          event.preventDefault();event.stopPropagation();
+          if(audio.paused){
+            document.querySelectorAll('.voice-note-audio').forEach(other=>{if(other!==audio){other.pause();other.currentTime=0;}});
+            try{await audio.play();}catch(error){subtitle.textContent='Audio belum dapat diputar. Periksa koneksi lalu coba lagi.';}
+          }else audio.pause();
+        });
+        audio.addEventListener('play',()=>{wrap.classList.add('is-playing');button.classList.add('is-playing');button.setAttribute('aria-label','Jeda pesan suara');subtitle.textContent='Sedang diputar';});
+        audio.addEventListener('pause',()=>{wrap.classList.remove('is-playing');button.classList.remove('is-playing');button.setAttribute('aria-label','Putar pesan suara');if(!audio.ended)subtitle.textContent='Ketuk mikrofon untuk melanjutkan';});
+        audio.addEventListener('ended',()=>{wrap.classList.remove('is-playing');button.classList.remove('is-playing');button.setAttribute('aria-label','Putar ulang pesan suara');subtitle.textContent='Selesai diputar · ketuk mikrofon untuk ulangi';audio.currentTime=0;updateProgress();});
+        audio.addEventListener('error',()=>{subtitle.textContent='Audio tidak dapat dimuat. Periksa tautan atau koneksi.';});
+        audio.addEventListener('timeupdate',updateProgress);audio.addEventListener('loadedmetadata',updateProgress);audio.addEventListener('durationchange',updateProgress);
+        wrap.append(button,column,audio);content.appendChild(wrap);updateProgress();
+      }
       function appendMessage(text,side,options={}){
         const sentAt=Number(options.sentAt)>0?Number(options.sentAt):Date.now();
         const messageDay=dateKey(new Date(sentAt));
@@ -1296,31 +1495,32 @@
         }
         const row=document.createElement('div');row.className='message-row'+(side==='right'?' right':'');const messageId=options.id||`msg-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;row.dataset.messageId=messageId;
         if(side!=='right'){const avatar=document.createElement('img');avatar.className='mini-avatar';if(activeThread().avatar)avatar.src=activeThread().avatar;else avatar.style.background='linear-gradient(145deg,#d99bb8,#a978a4)';avatar.alt=activeThread().name;row.appendChild(avatar);}
-        const bubble=document.createElement('div');bubble.className='bubble';const content=document.createElement('span');content.className='message-content';
-        if(options.media)drawMedia(content,options.media);if(options.imageUrl)drawRemoteImage(content,options.imageUrl,text||'Foto dalam pesan');
+        const bubble=document.createElement('div');bubble.className='bubble';const content=document.createElement('div');content.className='message-content';
+        if(options.media)drawMedia(content,options.media);if(options.imageUrl)drawRemoteImage(content,options.imageUrl,text||'Foto dalam pesan');if(options.voiceNote)drawVoiceNote(content,options.voiceNote);
         if(text){if(options.url){const a=document.createElement('a');a.className='message-link';a.href=options.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;content.appendChild(a);}else{const textNode=document.createElement('span');textNode.textContent=text;if(options.media)textNode.className='media-caption';content.appendChild(textNode);}}
         bubble.appendChild(content);const time=document.createElement('span');time.className='time';time.textContent=clockTime(sentAt)+(side==='right'?' · terkirim':'');bubble.appendChild(time);row.appendChild(bubble);
         if(side==='right'){const avatar=document.createElement('img');avatar.className='mini-avatar user-mini-avatar';avatar.src=USER_IMAGE;avatar.alt='Kamu';avatar.referrerPolicy='no-referrer';row.appendChild(avatar);}
         renderReaction(row,options.reaction||'');chatWallpaper.insertBefore(row,typingEl);chatWallpaper.scrollTo({top:chatWallpaper.scrollHeight,behavior:'smooth'});
-        if(options.store!==false){activeThread().messages.push({id:messageId,text,side,url:options.url||null,imageUrl:options.imageUrl||null,aiGenerated:!!options.aiGenerated,replyTo:options.replyTo||'',ruleId:options.ruleId||'',media:options.media||null,sentAt,reaction:options.reaction||''});if(options.trackStreak!==false)registerStreakMessage(side);}return row;
+        if(options.store!==false){activeThread().messages.push({id:messageId,text,side,url:options.url||null,imageUrl:options.imageUrl||null,voiceNote:options.voiceNote||null,aiGenerated:!!options.aiGenerated,replyTo:options.replyTo||'',ruleId:options.ruleId||'',media:options.media||null,sentAt,reaction:options.reaction||''});if(options.trackStreak!==false)registerStreakMessage(side);}return row;
       }
       async function typeMessage(text,side,token,options={}){
         typingEl.classList.toggle('right',side==='right');typingEl.classList.add('show');chatWallpaper.scrollTo({top:chatWallpaper.scrollHeight,behavior:'smooth'});
-        await wait(650+Math.min(900,String(text).length*5));if(token!==chatSequenceToken)return false;
+        const charDelay=Math.max(5,Math.round(65-(Number(state.messageSpeed)||8)*6));
+        await wait(500+Math.min(1100,String(text).length*charDelay*.55));if(token!==chatSequenceToken)return false;
         typingEl.classList.remove('show','right');
         const sentAt=Number(options.sentAt)>0?Number(options.sentAt):Date.now();const row=appendMessage('',side,{store:false,trackStreak:false,aiGenerated:!!options.aiGenerated,replyTo:options.replyTo||'',ruleId:options.ruleId||'',sentAt});
         const content=row.querySelector('.message-content'),time=row.querySelector('.time');time.textContent='';if(options.media)drawMedia(content,options.media);content.classList.add('typing-text');
-        const chars=Array.from(String(text));for(let i=0;i<chars.length;i++){if(token!==chatSequenceToken){row.remove();return false;}content.textContent+=chars[i];if(i%4===0)chatWallpaper.scrollTo({top:chatWallpaper.scrollHeight,behavior:'auto'});await wait(19);}
+        const chars=Array.from(String(text));for(let i=0;i<chars.length;i++){if(token!==chatSequenceToken){row.remove();return false;}content.textContent+=chars[i];if(i%4===0)chatWallpaper.scrollTo({top:chatWallpaper.scrollHeight,behavior:'auto'});await wait(charDelay);}
         content.classList.remove('typing-text');
         if(options.url){content.replaceChildren();const a=document.createElement('a');a.className='message-link';a.href=options.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=text;content.appendChild(a);}
-        if(options.imageUrl)drawRemoteImage(content,options.imageUrl,text||'Foto dalam pesan');
+        if(options.imageUrl)drawRemoteImage(content,options.imageUrl,text||'Foto dalam pesan');if(options.voiceNote)drawVoiceNote(content,options.voiceNote);
         time.textContent=clockTime(sentAt)+(side==='right'?' · terkirim':'');
-        activeThread().messages.push({id:row.dataset.messageId,text,side,url:options.url||null,imageUrl:options.imageUrl||null,aiGenerated:!!options.aiGenerated,replyTo:options.replyTo||'',ruleId:options.ruleId||'',media:options.media||null,sentAt,reaction:''});
+        activeThread().messages.push({id:row.dataset.messageId,text,side,url:options.url||null,imageUrl:options.imageUrl||null,voiceNote:options.voiceNote||null,aiGenerated:!!options.aiGenerated,replyTo:options.replyTo||'',ruleId:options.ruleId||'',media:options.media||null,sentAt,reaction:''});
         if(options.trackStreak!==false)registerStreakMessage(side);
         chatWallpaper.scrollTo({top:chatWallpaper.scrollHeight,behavior:'smooth'});saveState();return row;
       }
       async function playScript(items,options={}){const token=++chatSequenceToken;conversationBusy=true;setComposerEnabled(false);for(const item of items){const completed=await typeMessage(item.text,item.side,token,{...item,trackStreak:options.trackStreak!==false&&item.trackStreak!==false});if(!completed)return;await wait(430);if(token!==chatSequenceToken)return;}if(token!==chatSequenceToken)return;typingEl.classList.remove('show','right');conversationBusy=false;activeThread().started=true;setComposerEnabled(true);saveState();renderDMLists();$('messageInput').focus({preventScroll:true});}
-      function renderThread(){resetConversation();activeThread().messages.forEach(m=>appendMessage(m.text,m.side,{store:false,id:m.id,url:m.url,imageUrl:m.imageUrl,media:m.media,reaction:m.reaction,aiGenerated:m.aiGenerated,replyTo:m.replyTo,ruleId:m.ruleId,sentAt:m.sentAt}));if(activeThread().ended){const n=document.createElement('div');n.className='ended-note';n.textContent='Chat sudah diakhiri';chatWallpaper.insertBefore(n,typingEl);}setComposerEnabled(true);}
+      function renderThread(){resetConversation();activeThread().messages.forEach(m=>appendMessage(m.text,m.side,{store:false,id:m.id,url:m.url,imageUrl:m.imageUrl,voiceNote:m.voiceNote,media:m.media,reaction:m.reaction,aiGenerated:m.aiGenerated,replyTo:m.replyTo,ruleId:m.ruleId,sentAt:m.sentAt}));if(activeThread().ended){const n=document.createElement('div');n.className='ended-note';n.textContent='Chat sudah diakhiri';chatWallpaper.insertBefore(n,typingEl);}setComposerEnabled(true);}
       function refreshDateLabels(){chatWallpaper.querySelectorAll('.date-divider span[data-sent-at]').forEach(label=>{label.textContent=formatMessageDate(Number(label.dataset.sentAt)||Date.now());});renderDMLists();}
       function startActiveThread(){
         const t=activeThread();
@@ -1392,7 +1592,7 @@
       async function replaySingleMessage(id){
         const original=getMessageById(id);if(!original||conversationBusy)return;
         const message={...original};const token=++chatSequenceToken;conversationBusy=true;setComposerEnabled(false);
-        const done=await typeMessage(message.text,message.side,token,{url:message.url,imageUrl:message.imageUrl,media:message.media,aiGenerated:message.aiGenerated,replyTo:message.replyTo,ruleId:message.ruleId,sentAt:Date.now(),trackStreak:false});
+        const done=await typeMessage(message.text,message.side,token,{url:message.url,imageUrl:message.imageUrl,voiceNote:message.voiceNote,media:message.media,aiGenerated:message.aiGenerated,replyTo:message.replyTo,ruleId:message.ruleId,sentAt:Date.now(),trackStreak:false});
         if(!done||token!==chatSequenceToken)return;
         if(message.reaction){const replayed=getMessageById(done.dataset.messageId);if(replayed)replayed.reaction=message.reaction;renderReaction(done,message.reaction);}
         conversationBusy=false;setComposerEnabled(true);saveState();renderDMLists();showToast('Pesan berhasil diputar ulang.');
@@ -1401,7 +1601,7 @@
         const messages=activeThread().messages;const index=messages.findIndex(message=>message.id===id);if(index<0||conversationBusy)return;
         const sequence=messages.slice(index).map(message=>({...message}));activeThread().messages=messages.slice(0,index);activeThread().ended=false;
         chatSequenceToken++;conversationBusy=false;renderThread();const token=++chatSequenceToken;conversationBusy=true;setComposerEnabled(false);
-        for(const original of sequence){const done=await typeMessage(original.text,original.side,token,{url:original.url,imageUrl:original.imageUrl,media:original.media,aiGenerated:original.aiGenerated,replyTo:original.replyTo,ruleId:original.ruleId,sentAt:Date.now(),trackStreak:false});if(!done||token!==chatSequenceToken)return;
+        for(const original of sequence){const done=await typeMessage(original.text,original.side,token,{url:original.url,imageUrl:original.imageUrl,voiceNote:original.voiceNote,media:original.media,aiGenerated:original.aiGenerated,replyTo:original.replyTo,ruleId:original.ruleId,sentAt:Date.now(),trackStreak:false});if(!done||token!==chatSequenceToken)return;
           if(original.reaction){const saved=getMessageById(done.dataset.messageId);if(saved)saved.reaction=original.reaction;renderReaction(done,original.reaction);}
           await wait(260);
         }
@@ -1412,24 +1612,53 @@
       function openImageViewer(src,caption=''){if(!src)return;$('viewerImage').src=src;$('viewerCaption').textContent=caption||'Ketuk di luar gambar atau tekan Esc untuk menutup';$('imageViewer').hidden=false;$('imageViewer').classList.add('show');}
       function closeImageViewer(){$('imageViewer').classList.remove('show');$('imageViewer').hidden=true;$('viewerImage').removeAttribute('src');}
       $('closeImageViewer').addEventListener('click',closeImageViewer);$('imageViewer').addEventListener('click',e=>{if(e.target===$('imageViewer'))closeImageViewer();});
-      chatWallpaper.addEventListener('click',e=>{if(Date.now()<suppressMessageClickUntil)return;const image=e.target.closest('img.zoomable');if(image){e.preventDefault();e.stopPropagation();hideMessageMenu();openImageViewer(image.currentSrc||image.src,image.alt);return;}const row=e.target.closest('.message-row');if(!row||e.target.closest('a,video,audio'))return;e.preventDefault();showMessageMenu(row,e.clientX||window.innerWidth/2,e.clientY||window.innerHeight/2);});
+      chatWallpaper.addEventListener('click',e=>{if(Date.now()<suppressMessageClickUntil)return;const image=e.target.closest('img.zoomable');if(image){e.preventDefault();e.stopPropagation();hideMessageMenu();openImageViewer(image.currentSrc||image.src,image.alt);return;}const row=e.target.closest('.message-row');if(!row||e.target.closest('a,video,audio,.voice-mic-button'))return;e.preventDefault();showMessageMenu(row,e.clientX||window.innerWidth/2,e.clientY||window.innerHeight/2);});
       chatWallpaper.addEventListener('contextmenu',e=>{const row=e.target.closest('.message-row');if(!row)return;e.preventDefault();showMessageMenu(row,e.clientX,e.clientY);});
       chatWallpaper.addEventListener('pointerdown',e=>{const row=e.target.closest('.message-row');if(!row||e.pointerType==='mouse')return;clearTimeout(longPressTimer);longPressOpened=false;const x=e.clientX,y=e.clientY;longPressTimer=setTimeout(()=>{longPressOpened=true;suppressMessageClickUntil=Date.now()+800;showMessageMenu(row,x,y);},540);});
       ['pointerup','pointercancel','pointermove'].forEach(type=>chatWallpaper.addEventListener(type,e=>{if(type==='pointermove'&&longPressTimer&&Math.abs(e.movementX)+Math.abs(e.movementY)>12){clearTimeout(longPressTimer);longPressTimer=null;}else if(type!=='pointermove'){clearTimeout(longPressTimer);longPressTimer=null;}}));
       document.addEventListener('click',e=>{if(!e.target.closest('#messageMenu,.message-row'))hideMessageMenu();});window.addEventListener('resize',hideMessageMenu);chatWallpaper.addEventListener('scroll',hideMessageMenu,{passive:true});
-      messageMenu.addEventListener('click',e=>{const reactionButton=e.target.closest('[data-reaction]');if(reactionButton){const msg=getMessageById(selectedMessageId);if(msg){const emoji=reactionButton.dataset.reaction;msg.reaction=msg.reaction===emoji?'':emoji;saveState();renderThread();}hideMessageMenu();return;}const action=e.target.closest('[data-menu-action]')?.dataset.menuAction;if(!action)return;const msg=getMessageById(selectedMessageId);if(!msg){hideMessageMenu();return;}const id=msg.id;hideMessageMenu();
+      messageMenu.addEventListener('click',async e=>{const reactionButton=e.target.closest('[data-reaction]');if(reactionButton){const msg=getMessageById(selectedMessageId);if(msg){const emoji=reactionButton.dataset.reaction;msg.reaction=msg.reaction===emoji?'':emoji;saveState();renderThread();}hideMessageMenu();return;}const action=e.target.closest('[data-menu-action]')?.dataset.menuAction;if(!action)return;const msg=getMessageById(selectedMessageId);if(!msg){hideMessageMenu();return;}const id=msg.id;hideMessageMenu();
         if(action==='replay-message'){replaySingleMessage(id);}
         else if(action==='replay-from-here'){replayFromHere(id);}
         else if(action==='custom-reaction'){const custom=prompt('Masukkan reaksi kustom (emoji atau teks singkat):','💗');if(custom===null)return;const reaction=custom.trim().slice(0,24);if(!reaction){showToast('Reaksi tidak boleh kosong.');return;}msg.reaction=msg.reaction===reaction?'':reaction;saveState();renderThread();showToast('Reaksi kustom dipasang.');}
         else if(action==='edit-ai'){const rule=state.rules.find(r=>r.id===msg.ruleId)||findRule(msg.replyTo||'');openTrain(msg.replyTo||'',rule,msg.text,id);}
         else if(action==='edit'){editingChatMessageId=id;$('editMessageText').value=msg.text||'';$('editMessageCount').textContent=`${$('editMessageText').value.length}/1000`;openModal('editMessageModal');setTimeout(()=>$('editMessageText').focus(),80);}
-        else if(action==='delete-message'){if(!confirm('Hapus pesan ini? Pesan yang dihapus tidak bisa dikembalikan.'))return;activeThread().messages=activeThread().messages.filter(m=>m.id!==id);saveState();renderThread();renderDMLists();showToast('Pesan berhasil dihapus.');}
+        else if(action==='delete-message'){
+          if(!confirm('Hapus pesan ini? Pesan yang dihapus tidak bisa dikembalikan.'))return;
+          const row=[...chatWallpaper.querySelectorAll('.message-row')].find(item=>item.dataset.messageId===id);
+          if(row){row.querySelectorAll('audio').forEach(audio=>{audio.pause();audio.currentTime=0;});row.classList.add('is-deleting');row.setAttribute('aria-label','Pesan sedang dihapus');await new Promise(resolve=>setTimeout(resolve,390));row.remove();}
+          activeThread().messages=activeThread().messages.filter(item=>item.id!==id);
+          // Hilangkan pemisah tanggal yang sudah tidak memiliki pesan.
+          [...chatWallpaper.querySelectorAll('.date-divider')].forEach(divider=>{
+            let next=divider.nextElementSibling,hasMessage=false;
+            while(next&&!next.classList.contains('date-divider')){if(next.classList.contains('message-row'))hasMessage=true;next=next.nextElementSibling;}
+            if(!hasMessage)divider.remove();
+          });
+          const lastMessage=activeThread().messages[activeThread().messages.length-1];
+          lastRenderedDateKey=lastMessage?dateKey(new Date(lastMessage.sentAt)):null;
+          saveState();renderDMLists();showToast('Pesan berhasil dihapus.');
+        }
       });
 
       $('editMessageText').addEventListener('input',()=>{$('editMessageCount').textContent=`${$('editMessageText').value.length}/1000`;});
       $('editMessageForm').addEventListener('submit',e=>{e.preventDefault();const updated=$('editMessageText').value.trim();if(!updated){showToast('Pesan tidak boleh kosong.');return;}const message=activeThread().messages.find(item=>item.id===editingChatMessageId);if(!message){closeModal('editMessageModal');return;}message.text=updated.slice(0,1000);saveState();closeModal('editMessageModal');editingChatMessageId=null;renderThread();renderDMLists();showToast('Pesan berhasil diedit melalui GUI.');});
 
       function readFileData(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('File tidak dapat dibaca.'));reader.readAsDataURL(file);});}
+      async function compressWallpaperImage(file){
+        const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+        if(!allowed.includes(file.type))throw new Error('Gunakan gambar JPG, PNG, WEBP, atau GIF.');
+        if(file.size>15*1024*1024)throw new Error('Ukuran gambar maksimal 15 MB.');
+        const source=await readFileData(file);const img=new Image();img.src=source;
+        await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(new Error('Gambar tidak dapat dibuka.'));});
+        const scale=Math.min(1,1440/Math.max(img.width,img.height));let width=Math.max(1,Math.round(img.width*scale)),height=Math.max(1,Math.round(img.height*scale));
+        const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Browser tidak mendukung pemrosesan gambar.');
+        for(const quality of [.8,.7,.6,.5,.42]){
+          canvas.width=width;canvas.height=height;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0,width,height);
+          const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+          if(blob&&blob.size<=480*1024)return await readFileData(blob);
+        }
+        throw new Error('Gambar terlalu besar untuk disimpan. Coba gambar dengan resolusi lebih kecil.');
+      }
       function resetAvatarFor(id){
         if(!threads[id])return;
         state.avatars[id]='';
@@ -1517,10 +1746,12 @@
         const age=Number.isFinite(requestedAge)&&requestedAge>=1&&requestedAge<=120?requestedAge:birthdayAge;
         const messages=[
           {side:'left',text:'ADEEEEE!! 🥳💗'},
-          {side:'left',text:`SELAMAT ULANG TAHUN KE-${age} YAAAA!! 🎂🎉`},
-          {side:'left',text:'Semoga ade selalu sehat, panjang umur, bahagia, dan semua hal baik datang satu per satu yaaa. Aamiin! ♡'},
-          {side:'left',text:'Semoga semua cita-cita dan keinginan ade tercapai. Jangan lupa tetap jadi diri ade yang hebat dan ceria yaa!'},
-          {side:'left',text:'Sekali lagiii, happy birthday adeee tercintaaa!! Aku kirim peluk dan doa terbaik buat adeee 🫂💗'}
+          {side:'left',text:`SELAMAT ULANG TAHUN KE-${age} YAAAA!! 🎂🎉 Semoga hari ini jadi salah satu hari yang paling menyenangkan buat ade. Semoga ada banyak tawa, kejutan kecil, dan momen indah yang bikin ade terus senyum kalau mengingatnya nanti.`},
+          {side:'left',text:'Semoga ade selalu sehat, panjang umur, bahagia, dan dikelilingi orang-orang yang tulus menyayangi ade. Semoga setiap langkah ade dimudahkan, setiap usaha diberi hasil terbaik, dan semua hal baik datang satu per satu. Aamiin! ♡'},
+          {side:'left',text:'Semoga semua cita-cita dan keinginan ade tercapai. Tetap semangat belajar dan mencoba hal baru, tapi jangan lupa istirahat dan kasih waktu buat diri sendiri juga yaa. Tetap jadi ade yang baik, kuat, ceria, dan istimewa dengan cara ade sendiri.'},
+          {side:'left',text:'Aku kirim dua stiker buat merayakan hari spesial iniii!! ♡',imageUrl:'https://gifdb.com/images/thumbnail/bubu-dudu-running-osqv1g4ez66kw89i.gif'},
+          {side:'left',text:'Satu lagi stiker buat adeee!! 🥳',imageUrl:'https://media.tenor.com/xyW7pr2ERiQAAAAj/bubu-dudu.gif'},
+          {side:'left',text:'Sekali lagiii, happy birthday adeee tercintaaa!! Semoga tahun ini penuh cerita baik dan hal-hal yang membanggakan. Aku kirim peluk dan doa terbaik buat adeee 🫂💗'}
         ];
         if(activeChatId!=='sample')openThread('sample');
         if(!chatScreen.classList.contains('active')){
@@ -1840,7 +2071,9 @@
       $('trainForm').addEventListener('submit',e=>{e.preventDefault();const trigger=$('triggerInput').value.trim(),response=$('responseInput').value.trim();if(!trigger||!response){showToast('Isi pesan pemicu dan balasan AI.');return;}let savedRule=null;if(editingRuleId){savedRule=state.rules.find(x=>x.id===editingRuleId);if(savedRule){savedRule.trigger=trigger;savedRule.response=response;savedRule.enabled=true;}}else{const existing=state.rules.find(r=>!r.isDefault&&normalize(r.trigger)===normalize(trigger));if(existing){existing.response=response;existing.enabled=true;savedRule=existing;}else{savedRule={id:'ai-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),trigger,response,enabled:true,isDefault:false};state.rules.push(savedRule);}}if(editingMessageId){const message=activeThread().messages.find(m=>m.id===editingMessageId);if(message){message.text=response;message.replyTo=trigger;message.ruleId=savedRule?.id||'';message.aiGenerated=true;}}saveState();closeModal('trainModal');renderRules();if(editingMessageId)renderThread();editingMessageId=null;showToast('Balasan AI berhasil disimpan.');});
       function renderRules(){const list=$('rulesList');list.replaceChildren();$('ruleCount').textContent=`${state.rules.length} aturan`;if(!state.rules.length){const p=document.createElement('p');p.className='modal-desc';p.textContent='Belum ada aturan AI. Kirim pesan lalu ubah balasan AI untuk membuat aturan baru.';list.appendChild(p);return;}state.rules.forEach(rule=>{const item=document.createElement('div');item.className='rule-item'+(rule.enabled?'':' disabled');const top=document.createElement('div');top.className='rule-top';const copy=document.createElement('div');copy.className='rule-copy';const title=document.createElement('strong');title.textContent=`Jika kamu mengirim: “${rule.trigger}”`;const response=document.createElement('p');response.textContent=`AI membalas: ${rule.response}`;copy.append(title,response);const controls=document.createElement('div');controls.className='rule-controls';const toggle=document.createElement('input');toggle.type='checkbox';toggle.checked=rule.enabled;toggle.title='Aktif/nonaktifkan';toggle.addEventListener('change',()=>{rule.enabled=toggle.checked;saveState();renderRules();});const edit=document.createElement('button');edit.type='button';edit.textContent='Ubah';edit.addEventListener('click',()=>openTrain(rule.trigger,rule));const del=document.createElement('button');del.type='button';del.textContent='Hapus';del.addEventListener('click',()=>{if(confirm('Hapus aturan AI ini?')){state.rules=state.rules.filter(r=>r.id!==rule.id);saveState();renderRules();}});controls.append(toggle,edit,del);top.append(copy,controls);item.append(top);list.append(item);});}
 
-      function syncSettingsUI(){$('toggleAI').checked=state.aiEnabled;$('toggleDefaults').checked=state.defaultsEnabled;$('toggleEvents').checked=state.eventsEnabled;$('eventIntervalMinutes').value=state.eventIntervalMinutes;$('eventIntervalLabel').textContent=`${state.eventIntervalMinutes} menit`;$('sampleNameInput').value=state.names.sample;$('anonymousNameInput').value=state.names.anonymous;$('wallpaperPreset').value=state.wallpaper.preset;$('wallpaperColor').value=state.wallpaper.color;$('wallpaperUrl').value=state.wallpaper.imageUrl;}
+      function syncSettingsUI(){$('toggleAI').checked=state.aiEnabled;$('toggleDefaults').checked=state.defaultsEnabled;$('toggleEvents').checked=state.eventsEnabled;$('eventIntervalMinutes').value=state.eventIntervalMinutes;$('messageSpeed').value=state.messageSpeed;$('messageSpeedLabel').textContent=state.messageSpeed<=3?'Lambat':state.messageSpeed<=6?'Normal':state.messageSpeed<=8?'Cepat':'Sangat cepat';$('eventIntervalLabel').textContent=`${state.eventIntervalMinutes} menit`;$('sampleNameInput').value=state.names.sample;$('anonymousNameInput').value=state.names.anonymous;$('wallpaperPreset').value=state.wallpaper.preset;$('wallpaperColor').value=state.wallpaper.color;$('wallpaperUrl').value=validImageUrl(state.wallpaper.imageUrl)?state.wallpaper.imageUrl:'';const status=$('wallpaperUploadStatus');if(status)status.textContent=state.wallpaper.imageUrl.startsWith('data:image/')?'Wallpaper dari perangkat tersimpan dan sedang diterapkan.':'Pilih gambar dari perangkat atau masukkan URL wallpaper. Gambar yang diunggah akan disimpan di browser ini.';}
+      $('messageSpeed').addEventListener('input',()=>{state.messageSpeed=Math.max(1,Math.min(10,Number($('messageSpeed').value)||8));$('messageSpeedLabel').textContent=state.messageSpeed<=3?'Lambat':state.messageSpeed<=6?'Normal':state.messageSpeed<=8?'Cepat':'Sangat cepat';saveState();});
+      $('resetMessageSpeed').addEventListener('click',()=>{state.messageSpeed=defaultState().messageSpeed;syncSettingsUI();saveState();showToast('Kecepatan pesan kembali ke default.');});
       $('toggleAI').addEventListener('change',()=>{state.aiEnabled=$('toggleAI').checked;saveState();});$('toggleDefaults').addEventListener('change',()=>{state.defaultsEnabled=$('toggleDefaults').checked;saveState();});$('toggleEvents').addEventListener('change',()=>{state.eventsEnabled=$('toggleEvents').checked;state.lastEventAt=Date.now();saveState();});$('eventIntervalMinutes').addEventListener('input',()=>{$('eventIntervalLabel').textContent=`${$('eventIntervalMinutes').value} menit`;});$('eventIntervalMinutes').addEventListener('change',()=>{state.eventIntervalMinutes=Math.max(1,Math.min(60,Number($('eventIntervalMinutes').value)||10));$('eventIntervalLabel').textContent=`${state.eventIntervalMinutes} menit`;state.lastEventAt=Date.now();saveState();});
       $('resetAISettings').addEventListener('click',()=>{state.aiEnabled=true;state.defaultsEnabled=true;syncSettingsUI();saveState();showToast('Pengaturan AI dikembalikan.');});
       $('resetEventSettings').addEventListener('click',()=>{state.eventsEnabled=true;state.eventIntervalMinutes=10;state.eventCursor=0;state.lastEventAt=Date.now();syncSettingsUI();saveState();showToast('Event aktif kembali setiap 10 menit.');});
@@ -1848,7 +2081,19 @@
       $('contactNamesForm').addEventListener('submit',e=>{e.preventDefault();state.names.sample=$('sampleNameInput').value.trim()||'cayangg';state.names.anonymous=$('anonymousNameInput').value.trim()||'ANONYMOUS CHAT';threads.sample.name=state.names.sample;threads.anonymous.name=state.names.anonymous;updateContactHeader();renderDMLists();saveState();showToast('Nama chat utama diperbarui.');});
       $('resetContactNames').addEventListener('click',()=>{state.names={sample:'cayangg',anonymous:'ANONYMOUS CHAT'};threads.sample.name=state.names.sample;threads.anonymous.name=state.names.anonymous;syncSettingsUI();updateContactHeader();renderDMLists();saveState();showToast('Nama semua chat dikembalikan.');});
       function applyWallpaper(){const w=state.wallpaper;chatWallpaper.classList.remove('wallpaper-lavender','wallpaper-cream','wallpaper-rose','wallpaper-night','wallpaper-custom');chatWallpaper.style.backgroundImage='';chatWallpaper.style.removeProperty('--custom-wallpaper-color');if(w.imageUrl){chatWallpaper.style.backgroundImage=`linear-gradient(rgba(255,248,251,.76),rgba(255,243,248,.82)),url("${w.imageUrl.replace(/["\\]/g,'\\$&')}")`;chatWallpaper.style.backgroundSize='cover';chatWallpaper.style.backgroundPosition='center';chatWallpaper.style.backgroundAttachment='local';}else if(w.preset!=='pink'){chatWallpaper.classList.add(w.preset==='custom'?'wallpaper-custom':`wallpaper-${w.preset}`);if(w.preset==='custom')chatWallpaper.style.setProperty('--custom-wallpaper-color',w.color);}else{chatWallpaper.style.backgroundImage='radial-gradient(circle at 12% 20%,rgba(255,220,234,.55) 0 2px,transparent 3px),radial-gradient(circle at 84% 64%,rgba(255,220,234,.65) 0 3px,transparent 4px),linear-gradient(180deg,#fff8fb,#fff3f8)';} }
-      $('wallpaperPreset').addEventListener('change',()=>{state.wallpaper.preset=$('wallpaperPreset').value;if(state.wallpaper.preset==='custom')state.wallpaper.color=$('wallpaperColor').value;state.wallpaper.imageUrl='';$('wallpaperUrl').value='';saveState();applyWallpaper();});$('wallpaperColor').addEventListener('input',()=>{state.wallpaper.color=$('wallpaperColor').value;state.wallpaper.preset='custom';$('wallpaperPreset').value='custom';state.wallpaper.imageUrl='';$('wallpaperUrl').value='';applyWallpaper();saveState();});$('applyWallpaper').addEventListener('click',()=>{const url=$('wallpaperUrl').value.trim();if(url&&!validImageUrl(url)){showToast('URL wallpaper harus berupa http atau https.');return;}state.wallpaper={preset:$('wallpaperPreset').value,color:$('wallpaperColor').value,imageUrl:url};applyWallpaper();saveState();showToast('Wallpaper chat berhasil diterapkan.');});
+      $('wallpaperPreset').addEventListener('change',()=>{state.wallpaper.preset=$('wallpaperPreset').value;if(state.wallpaper.preset==='custom')state.wallpaper.color=$('wallpaperColor').value;state.wallpaper.imageUrl='';$('wallpaperUrl').value='';syncSettingsUI();saveState();applyWallpaper();});$('wallpaperColor').addEventListener('input',()=>{state.wallpaper.color=$('wallpaperColor').value;state.wallpaper.preset='custom';$('wallpaperPreset').value='custom';state.wallpaper.imageUrl='';$('wallpaperUrl').value='';syncSettingsUI();applyWallpaper();saveState();});$('applyWallpaper').addEventListener('click',()=>{const url=$('wallpaperUrl').value.trim();if(url&&!validImageUrl(url)){showToast('URL wallpaper harus berupa http atau https.');return;}state.wallpaper={preset:$('wallpaperPreset').value,color:$('wallpaperColor').value,imageUrl:url};syncSettingsUI();applyWallpaper();saveState();showToast('Wallpaper chat berhasil diterapkan.');});
+      $('uploadWallpaperButton').addEventListener('click',()=>$('wallpaperFileInput').click());
+      $('wallpaperFileInput').addEventListener('change',async e=>{
+        const file=e.target.files?.[0];if(!file)return;const previous={...state.wallpaper};const button=$('uploadWallpaperButton');button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Memproses...';
+        try{
+          const packed=await compressWallpaperImage(file);state.wallpaper={preset:state.wallpaper.preset||'pink',color:state.wallpaper.color||'#fff4f8',imageUrl:packed};
+          $('wallpaperUrl').value='';applyWallpaper();saveState();
+          let saved=false;try{saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null')?.wallpaper?.imageUrl===packed;}catch{}
+          if(!saved)throw new Error('Penyimpanan browser penuh. Hapus sebagian data chat atau gunakan gambar yang lebih kecil.');
+          syncSettingsUI();showToast('Wallpaper berhasil diunggah dan diterapkan.');
+        }catch(error){state.wallpaper=previous;applyWallpaper();syncSettingsUI();showToast(error.message||'Wallpaper gagal diunggah.');}
+        finally{e.target.value='';button.disabled=false;button.innerHTML='<i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Upload Wallpaper';}
+      });
       $('resetWallpaper').addEventListener('click',()=>{state.wallpaper={preset:'pink',color:'#fff4f8',imageUrl:''};syncSettingsUI();applyWallpaper();saveState();showToast('Wallpaper dikembalikan ke Pink soft.');});
       function exportAllData(){saveState();const payload={format:'birthday-ade-chat-full-backup',version:3,exportedAt:new Date().toISOString(),state};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='birthday-ade-chat-data.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);showToast('Semua data berhasil diunduh.');}
       $('exportButton').addEventListener('click',exportAllData);
@@ -1881,11 +2126,49 @@
           }else{await waitImage(img);}
         }));
       }
+      function updateResetProgress(current,total,threadName='percakapan'){
+        let panel=$('resetProgress');
+        if(!panel){
+          panel=document.createElement('div');panel.id='resetProgress';panel.className='reset-progress-panel';panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');
+          panel.innerHTML='<div class="reset-progress-top"><span class="reset-progress-title"></span><strong class="reset-progress-count"></strong></div><div class="reset-progress-track"><div class="reset-progress-fill"></div></div>';
+          document.body.appendChild(panel);
+        }
+        const safeTotal=Math.max(1,Number(total)||1),safeCurrent=Math.max(0,Math.min(safeTotal,Number(current)||0));
+        panel.querySelector('.reset-progress-title').textContent=`Menghapus pesan · ${threadName}`;
+        panel.querySelector('.reset-progress-count').textContent=`${safeCurrent}/${safeTotal}`;
+        panel.querySelector('.reset-progress-fill').style.width=`${safeCurrent/safeTotal*100}%`;
+      }
+      function hideResetProgress(){const panel=$('resetProgress');if(panel)panel.remove();}
+      async function deleteActiveChatMessagesOneByOne(options={}){
+        const thread=activeThread();if(!thread)return;
+        const rows=[...chatWallpaper.querySelectorAll('.message-row')];
+        const resetMode=!!options.resetMode;
+        const perMessageMs=resetMode?Math.max(75,Math.min(240,Math.floor(5200/Math.max(rows.length,1)))):Math.max(55,Math.min(190,Math.floor(7200/Math.max(rows.length,1))));
+        let deleted=0;
+        for(const row of rows){
+          row.querySelectorAll('audio').forEach(audio=>{audio.pause();audio.currentTime=0;});
+          row.style.setProperty('--delete-height',`${Math.max(row.scrollHeight,76)}px`);
+          row.style.animationDuration=`${perMessageMs}ms`;
+          row.classList.add('is-deleting');row.setAttribute('aria-label','Pesan sedang dihapus');
+          await wait(perMessageMs+(resetMode?14:25));
+          const id=row.dataset.messageId;row.remove();
+          thread.messages=thread.messages.filter(message=>message.id!==id);
+          deleted++;
+          if(typeof options.onStep==='function')options.onStep(deleted,rows.length);
+          saveState();
+        }
+        chatWallpaper.querySelectorAll('.date-divider').forEach(divider=>divider.remove());
+        thread.messages=[];thread.started=true;thread.ended=false;thread.unread=0;thread.lastUserMessage='';
+        lastRenderedDateKey=null;typingEl.classList.remove('show','right');
+        saveState();renderDMLists();updateBadge();
+        if(options.showToast!==false)showToast('JPG sudah diunduh. Semua pesan dihapus satu per satu.');
+      }
       async function exportCurrentChatImage(options={}){
-        const button=$('exportChatImage');const silent=!!options.silent;
+        const button=$('exportChatImage');const silent=!!options.silent;const deleteAfterDownload=!!options.deleteAfterDownload;
         if(button?.disabled)return false;
         if(!activeThread())return false;
-        if(button){button.disabled=true;button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Membuat JPG...';}
+        if(deleteAfterDownload&&activeThread().messages.length&&!confirm('JPG akan dibuat terlebih dahulu. Setelah unduhan dimulai, semua pesan di chat ini akan dihapus satu per satu. Lanjutkan?'))return false;
+        if(button){button.disabled=true;button.classList.remove('export-complete');button.classList.add('is-exporting');button.setAttribute('aria-busy','true');button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Membuat JPG...';}
         let staging=null,success=false;
         try{
           const capture=await ensureHtml2Canvas();
@@ -1896,6 +2179,7 @@
           const wall=clone.querySelector('#chatWallpaper');
           wall.style.height='auto';wall.style.maxHeight='none';wall.style.minHeight='180px';wall.style.overflow='visible';wall.style.flex='none';wall.style.width='100%';wall.scrollTop=0;
           clone.querySelectorAll('.message-row').forEach(row=>{row.style.animation='none';row.style.opacity='1';row.style.transform='none';});
+          clone.querySelectorAll('.voice-mic-button').forEach(button=>{button.classList.remove('is-playing');button.querySelector('i')?.classList.remove('fa-pause');});clone.querySelectorAll('.voice-note').forEach(note=>note.classList.remove('is-playing'));clone.querySelectorAll('.voice-wave-bar').forEach(bar=>{bar.style.animation='none';bar.classList.remove('played');});
           clone.querySelectorAll('img').forEach(img=>{img.loading='eager';img.removeAttribute('decoding');img.style.animation='none';});
           clone.querySelector('#typing')?.remove();clone.querySelector('.chat-compose')?.remove();clone.querySelector('.chat-footer')?.remove();
           clone.querySelectorAll('video').forEach(video=>{const poster=document.createElement('div');poster.className='media-caption';poster.textContent='[Video]';video.replaceWith(poster);});
@@ -1912,16 +2196,24 @@
           const url=URL.createObjectURL(blob),a=document.createElement('a');
           const safeName=activeThread().name.replace(/[^a-z0-9-_]+/gi,'-').replace(/^-|-$/g,'')||'chat';
           const prefix=String(options.filenamePrefix||'chat').replace(/[^a-z0-9-_]+/gi,'-');
-          a.href=url;a.download=`${prefix}-${safeName}-${dateKey()}.jpg`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
-          success=true;if(!silent)showToast('Seluruh percakapan berhasil diexport menjadi JPG. GIF ikut masuk sebagai cuplikan gambar.');
+          a.href=url;a.download=`${prefix}-${safeName}-${dateKey()}.jpg`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+          success=true;
+          if(deleteAfterDownload&&!silent&&activeThread().messages.length){
+            showToast('JPG berhasil dibuat. Tunggu unduhan selesai.');
+            // Browser tidak menyediakan event universal untuk memastikan unduhan selesai.
+            // Pengguna mengonfirmasi file sudah tersimpan sebelum pesan mulai dihapus.
+            const downloadConfirmed=confirm('Pastikan file JPG sudah selesai diunduh dan terlihat di folder Unduhan. Tekan OK untuk menghapus pesan satu per satu. Tekan Batal untuk tetap menyimpan semua pesan.');
+            if(downloadConfirmed)await deleteActiveChatMessagesOneByOne();
+            else showToast('Pesan tetap disimpan. File JPG sudah disiapkan untuk diunduh.');
+          }else if(!silent)showToast('Seluruh percakapan berhasil diexport menjadi JPG. GIF ikut masuk sebagai cuplikan gambar.');
         }catch(error){if(!silent)showToast(error.message||'Chat gagal diexport menjadi JPG.');else console.error('Auto-export sebelum reset gagal:',error);}
-        finally{staging?.remove();if(button){button.disabled=false;button.innerHTML='<i class="fa-solid fa-image"></i> Export chat ke gambar';}}
+        finally{staging?.remove();if(button){button.disabled=false;button.classList.remove('is-exporting');button.removeAttribute('aria-busy');button.innerHTML='<i class="fa-solid fa-download"></i> Download JPG & hapus pesan';if(success){button.classList.add('export-complete');setTimeout(()=>button.classList.remove('export-complete'),1500);}}}
         return success;
       }
-      $('exportChatImage').addEventListener('click',exportCurrentChatImage);
+      $('exportChatImage').addEventListener('click',()=>exportCurrentChatImage({deleteAfterDownload:true}));
       $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const payload=JSON.parse(await file.text());const raw=payload?.state||payload;if(!raw||(!Array.isArray(raw.rules)&&!raw.names&&!raw.threads))throw new Error('Format cadangan tidak dikenali.');if(!confirm('Import akan mengganti data chat dan pengaturan yang sekarang. Lanjutkan?'))return;state=normalizeState(raw);hydrateThreads();activeChatId='sample';applyMusicVolume(state.musicVolume,false);saveState();syncSettingsUI();renderRules();renderDMLists();applyWallpaper();updateContactHeader();if(activeThread().messages.length)renderThread();else resetConversation();showToast('Semua data berhasil diimport.');}catch(err){showToast(err.message||'File JSON tidak dapat dibaca.');}finally{e.target.value='';}});
       $('resetAllData').addEventListener('click',async()=>{
-        if(!confirm('Reset semua data lokal? Sebelum dihapus, obrolan yang sedang dibuka akan otomatis diunduh sebagai JPG. Setelah reset, semua ruang chat akan kosong dan pesan otomatis dinonaktifkan. Lanjutkan?'))return;
+        if(!confirm('Reset semua data lokal? Chat akan diarsipkan sebagai JPG, lalu semua pesan ditampilkan terhapus satu per satu sebelum pengaturan dikembalikan ke default. Lanjutkan?'))return;
         const resetButton=$('resetAllData');resetButton.disabled=true;let archived=false;
         try{
           saveState();
@@ -1929,25 +2221,51 @@
             archived=await exportCurrentChatImage({silent:true,filenamePrefix:'arsip-sebelum-reset'});
             if(!archived&&!confirm('Arsip JPG gagal dibuat. Tetap lanjut reset tanpa arsip?'))return;
           }
-          // Batalkan seluruh urutan ketik/event/spam yang mungkin masih berjalan.
+          // Hentikan animasi mengetik/event/spam supaya tidak menambahkan pesan selama reset.
           chatSequenceToken++;conversationBusy=false;typingEl.classList.remove('show','right');
+          document.querySelectorAll('.voice-note-audio').forEach(audio=>{audio.pause();audio.currentTime=0;});
           if(loveSpamTimer!==null)stopLoveSpam(false);
           hideMessageMenu();closeTerminal();
+
+          // Tampilkan setiap percakapan yang memiliki pesan, lalu hapus barisnya satu per satu.
+          const threadsToAnimate=Object.keys(threads).filter(id=>threads[id]?.messages?.length);
+          const totalMessages=threadsToAnimate.reduce((sum,id)=>sum+threads[id].messages.length,0);
+          if(totalMessages){
+            closeModal('settingsModal');
+            introScreen.classList.remove('active');dmScreen.classList.remove('active');chatScreen.classList.add('active');
+            setComposerEnabled(false);
+            let completed=0;
+            for(const threadId of threadsToAnimate){
+              activeChatId=threadId;threads[threadId].unread=0;
+              updateContactHeader();renderDMLists();renderThread();setComposerEnabled(false);
+              updateResetProgress(completed,totalMessages,threads[threadId].name);
+              await wait(220);
+              const threadCount=threads[threadId].messages.length;
+              await deleteActiveChatMessagesOneByOne({
+                resetMode:true,showToast:false,
+                onStep:(deleted)=>updateResetProgress(completed+deleted,totalMessages,threads[threadId].name)
+              });
+              completed+=threadCount;
+            }
+          }
+          hideResetProgress();
+          // Pulihkan musik bawaan dan hapus MP3/MP4 khusus yang pernah diunggah.
+          await resetToOriginalMusic();
           state=defaultState();
-          state.eventsEnabled=false;
           state.lastEventAt=Date.now();
           state.eventCursor=0;
           hydrateThreads();
-          // Tandai semua thread sebagai sudah dimulai agar membuka chat kosong tidak
-          // memutar ulang pesan pembuka. Tombol Replay tetap dapat memulai ulang secara sengaja.
+          // Semua percakapan dibuat belum dimulai agar chat pembuka diputar lagi saat dibuka.
           Object.values(threads).forEach(thread=>{
-            thread.messages=[];thread.started=true;thread.ended=false;thread.unread=0;thread.lastUserMessage='';
+            thread.messages=[];thread.started=false;thread.ended=false;thread.unread=0;thread.lastUserMessage='';
           });
           activeChatId='sample';
-          applyMusicVolume(state.musicVolume,false);syncSettingsUI();renderRules();renderDMLists();applyWallpaper();updateContactHeader();
+          applyMusicVolume(state.musicVolume,false);
+          syncNameChoice();syncSettingsUI();renderRules();renderDMLists();applyWallpaper();updateContactHeader();
           resetConversation();setComposerEnabled(true);saveState();updateStreakUI();
-          showToast(archived?'Data berhasil direset. Arsip JPG sudah diunduh; semua chat tetap kosong.':'Data berhasil direset. Semua chat kosong dan pesan otomatis dimatikan.');
-        }finally{resetButton.disabled=false;}
+          closeModal('settingsModal');showIntro();openModal('nameChoiceModal');
+          showToast(archived?'Reset selesai. Semua pesan sudah dihapus satu per satu, pengaturan kembali ke default, dan arsip JPG tersimpan.':'Reset selesai. Semua pesan sudah dihapus satu per satu dan pengaturan kembali ke default.');
+        }finally{hideResetProgress();resetButton.disabled=false;}
       });
 
       function maybeSendEventMessage(){if(!state.eventsEnabled)return;const interval=state.eventIntervalMinutes*60*1000;const now=Date.now();if(!state.lastEventAt)state.lastEventAt=now;const due=Math.floor((now-state.lastEventAt)/interval);if(due<=0)return;const thread=threads.sample;const count=Math.min(due,100);const generated=Array.from({length:count},(_,index)=>eventMessages[(state.eventCursor+index)%eventMessages.length]);state.eventCursor=(state.eventCursor+count)%eventMessages.length;const isOpen=activeChatId==='sample'&&chatScreen.classList.contains('active')&&!conversationBusy;
